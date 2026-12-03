@@ -1,108 +1,141 @@
 ---
-title: "Bot de Posicionamiento: Reprecio Automático para Binance P2P"
-sidebarTitle: "Bot de Posicionamiento"
-description: "El Bot de Posicionamiento de Silver5 AI repreciar tus anuncios de Binance P2P automáticamente cada 5 segundos usando tres modos inteligentes para maximizar el volumen de órdenes."
+title: "Bot de posicionamiento: tu anuncio arriba en Binance y Bybit P2P"
+sidebarTitle: "Bot de posicionamiento"
+description: "El bot de posicionamiento mueve el precio de tu anuncio P2P de Binance o Bybit para mantenerlo en el lugar que elegís de la lista, sin cruzar nunca tu precio límite."
 ---
 
-El Bot de Posicionamiento monitorea la competencia en Binance P2P y actualiza los precios de tus anuncios automáticamente — cada 5 segundos — para que tus publicaciones se mantengan en la cima del mercado sin ningún trabajo manual. Ya sea que operes una sola cuenta o gestiones una operación de múltiples pares, el bot reacciona a los cambios del mercado más rápido que cualquier proceso manual, manteniendo tus anuncios frente a compradores y vendedores las 24 horas.
+El **bot de posicionamiento** mira la lista de anunciantes P2P de tu par y mueve el precio de tu anuncio para que quede donde querés: primero, delante de un rival puntual o en una posición fija. Si alguien te pisa, responde solo. Y **nunca cruza tu precio límite**: prefiere quedar segundo antes que vender por debajo de tu mínimo.
 
-## Resultados Clave
+Funciona sobre tus anuncios de **Binance** y de **Bybit**. Cada bot va atado a **un anuncio**.
 
-Estas métricas reflejan resultados reales reportados por clientes de Silver5 AI luego de activar el Bot de Posicionamiento.
+{/* TODO: video «cómo funciona» (las listas P2P de Binance y Bybit). Va acá, antes de «Cómo funciona». */}
 
-<CardGroup cols={3}>
-  <Card title="+45% Más Ventas" icon="arrow-trend-up">
-    Un mejor posicionamiento significa más órdenes. Resultado promedio en el primer mes de activación.
-  </Card>
-  <Card title="25 Horas Ahorradas por Semana" icon="clock">
-    Se acabaron las actualizaciones manuales de precios. Tu bot trabaja mientras dormís.
-  </Card>
-  <Card title="85% del Tiempo en el Top 3" icon="ranking-star">
-    Tu anuncio aparece en los primeros tres resultados la gran mayoría del tiempo.
-  </Card>
-  <Card title="Tiempo de Respuesta de 5 Segundos" icon="bolt">
-    El bot reacciona a los cambios del mercado en segundos — más rápido que cualquier operador humano.
-  </Card>
-  <Card title="ROI Promedio del 340%" icon="chart-line">
-    Retorno de inversión comprobado. El bot se paga solo en cuestión de semanas.
-  </Card>
-  <Card title="99.9% de Disponibilidad" icon="circle-check">
-    Tu bot nunca duerme, nunca se pierde una actualización, nunca comete un error de tipeo.
-  </Card>
-</CardGroup>
+## Cómo funciona
 
-## Tres Modos de Posicionamiento
+El bot trabaja en ciclos. En cada ciclo:
 
-Elegí la estrategia que se ajuste a tu operación. Podés cambiar de modo en cualquier momento sin desactivar el bot.
+1. **Lee el libro P2P** de tu par (el mismo que ve tu contraparte), con los filtros que le diste: monto, métodos de pago, tipo de anunciante.
+2. **Calcula tu precio** según el modo que elegiste, sin pasarse de tu precio límite.
+3. **Actualiza tu anuncio** si el precio cambió. Si el precio que calcula es el mismo que ya tenés, no toca el anuncio.
+
+Por defecto corre **cada 30 segundos**. En Binance podés pasarlo a **cada 10 segundos** desde la pestaña **Horario**.
+
+<Warning>
+  Hay comerciantes que reportan que Binance podría suspender una cuenta si cambia el precio más de una vez cada 30 segundos, sea a mano o por API. No está confirmado oficialmente: si activás el modo de 10 segundos, es bajo tu riesgo.
+</Warning>
+
+### Tu precio límite
+
+Es el borde que el bot **nunca cruza**:
+
+| Tu anuncio | Precio límite | Segundo precio límite (opcional) |
+|---|---|---|
+| **Vendés** | Precio **mínimo**: no baja de ahí | Precio máximo: no sube de ahí |
+| **Comprás** | Precio **máximo**: no sube de ahí | Precio mínimo: no baja de ahí |
+
+Con los dos límites armás una **banda**: el bot se mueve libre adentro y nunca sale.
+
+Si un competidor cruza tu límite, el bot **no lo sigue**: tu anuncio se queda en el mejor lugar que permite tu límite. Cuando ese competidor se va, el bot vuelve a acomodar el precio y **recupera margen**.
+
+En Binance, el límite puede ser:
+
+- **Fijo**: un precio que escribís vos.
+- **Variable**: un porcentaje del precio de mercado, que el bot recalcula en cada ciclo. Elegís el **proveedor de precio**; si falla, prueba con otras fuentes.
+- **Linkeado a otro anuncio tuyo**: el límite sigue en vivo el precio de uno o más de tus anuncios, con un porcentaje (100 = el mismo precio; 99,8 = 0,2 % abajo). Sirve para que un anuncio nunca le gane a otro tuyo.
+
+<Note>
+  En **Bybit** los límites son **fijos**, y el bot sólo mueve anuncios de **precio fijo**. En Binance también conviene que el anuncio sea de precio fijo: si es flotante, el bot no puede ponerle el precio que calcula.
+</Note>
+
+### Los tres modos
 
 <Tabs>
   <Tab title="Conservador">
-    El **modo Conservador** mantiene tu anuncio competitivo sin subcotizar agresivamente. El bot ajusta tu precio para mantenerse cerca de la cima de las publicaciones respetando tu piso de margen — no va a competir hasta el fondo solo por ser el primero.
+    Busca quedar **arriba sin entrar en guerras de precio**. Es el modo **recomendado** para empezar.
 
-    **Ideal para:** comerciantes que priorizan la estabilidad del margen, operaciones con volumen diario consistente y traders que quieren mantenerse competitivos sin guerras de precios constantes.
+    Usa una **brecha mínima entre competidores**: si el primero de la lista está despegado del segundo por más que esa brecha, el bot no lo persigue y se pone **detrás de él**, sin regalar la diferencia.
 
-    **Cómo funciona:** el bot monitorea las publicaciones del top y posiciona tu anuncio dentro de un rango definido respecto del precio líder. Si el mercado se mueve, tu precio lo sigue — pero solo en la medida necesaria para mantener una posición fuerte, no necesariamente el puesto #1.
+    Ejemplo: brecha de 10. El primero está a 88 y el segundo a 100: la diferencia es 12, más que 10, así que el bot se pone segundo en lugar de bajar a 88.
   </Tab>
   <Tab title="Agresivo">
-    El **modo Agresivo** siempre posiciona tu anuncio en el puesto #1. El bot actualiza tu precio continuamente para asegurar que seas siempre el primer resultado que ven compradores y vendedores.
+    Va contra **competidores concretos**. Marcás en la tabla del libro hasta **20 anunciantes**, y el bot se pone siempre **un paso delante del mejor de ellos**.
 
-    **Ideal para:** estrategias de alto volumen donde el flujo de órdenes es la prioridad principal, operaciones durante las horas pico de trading y comerciantes que compiten principalmente por precio.
-
-    **Cómo funciona:** el bot rastrea la publicación #1 actual y la subcotiza por el monto mínimo requerido para tomar el primer lugar. Los precios se actualizan tan rápido como cada 5 segundos para mantener esa posición a medida que los competidores reaccionan.
+    Si el que elegiste cruza tu límite, ataca al mejor que quede dentro de tu límite. Si no queda ninguno, usa tu precio límite.
 
     <Warning>
-      El modo Agresivo maximiza el volumen pero aplica la mayor presión de precio sobre tus márgenes. Configurá siempre un piso de precio mínimo para proteger tu operación.
+      Es el modo que más presiona tu margen: revisá bien tu precio límite antes de activarlo.
     </Warning>
   </Tab>
-  <Tab title="Precio Fijo">
-    El **modo Precio Fijo** mantiene tu anuncio en un precio específico que definís. El bot no ajusta en base a los competidores — simplemente mantiene el precio que elegiste y vuelve a publicar el anuncio si se desvía.
+  <Tab title="Posición fija">
+    Mantiene tu anuncio en **una posición de la lista** que elegís: primero, tercero, décimo. Si esa posición queda fuera de tu límite, se queda en la mejor que puede alcanzar.
 
-    **Ideal para:** estrategias de margen fijo, operaciones donde la consistencia de precio importa más que el ranking y situaciones donde necesitás costos predecibles por operación.
-
-    **Cómo funciona:** definís un precio objetivo. El bot monitorea tu anuncio y corrige cualquier desviación de precio, manteniendo la publicación exactamente donde la querés.
+    Sirve para estar visible sin pagar lo que cuesta el primer lugar.
   </Tab>
 </Tabs>
 
-## Cómo Configurar el Bot
+En los tres modos, el **ajuste de precio** es cuánto mueve el bot tu precio respecto del competidor: el paso mínimo del par (por ejemplo, 0,01) o varios pasos.
+
+### Con quién compite
+
+Antes de calcular, el bot filtra el libro para quedarse con los anuncios que de verdad compiten con el tuyo:
+
+- **Monto de la orden**: sólo anuncios que acepten ese monto. Podés sincronizarlo con el mínimo de tu anuncio.
+- **Métodos de pago** (Binance): sólo anuncios con los métodos de tu anuncio.
+- **Sólo comerciantes verificados** y **tiempo límite de pago** (Binance).
+- **Competidores excluidos**: anunciantes que el bot ignora.
+
+## Cómo se configura
+
+{/* TODO: video «cómo se configura» (Remotion, sin voz). Reemplaza al Loom de `VIDEO_BOT_POSICIONAMIENTO` en el front. */}
 
 <Steps>
-  <Step title="Abrí el módulo Bot de Posicionamiento">
-    En tu panel de Silver5 AI, navegá a **Módulos → Bot de Posicionamiento**. Vas a ver tus bots existentes (si los hay) y un botón para crear uno nuevo.
+  <Step title="Entrá a Bot de posicionamiento">
+    En el menú, entrá a **Bot de posicionamiento** y tocá **Crear bot**.
+
+    En Binance, la clave de la cuenta necesita el **permiso de trading** para mover tus anuncios. Si falta, el panel te muestra cómo agregarlo.
   </Step>
-  <Step title="Seleccioná tu par de trading y cuenta">
-    Elegí el par de trading que querés apuntar (por ejemplo, **USDT/ARS**) y seleccioná la cuenta de Binance que el bot debe gestionar. Cada bot está atado a un par y una cuenta.
+  <Step title="Elegí el anuncio">
+    Aparecen tus anuncios que todavía no tienen bot, de todas tus cuentas. Elegí el que querés que mueva el bot.
   </Step>
-  <Step title="Elegí un modo de posicionamiento">
-    Seleccioná **Conservador**, **Agresivo** o **Precio Fijo** según tu estrategia. Podés cambiar esto en cualquier momento luego de la activación.
+  <Step title="Definí con quién competís">
+    Opcional: el **monto de la orden** y, en Binance, los **métodos de pago**, el **tipo de anunciante** y el **tiempo límite de pago**. Después revisá la tabla de competidores y tocá **Confirmar mercado**.
   </Step>
-  <Step title="Definí tu piso y techo de precio">
-    Definí un **piso de precio mínimo** — el precio más bajo que el bot puede llegar a fijar — y un **techo de precio máximo**. Estos límites protegen tu margen sin importar lo que haga la competencia.
+  <Step title="Elegí el modo y el ajuste">
+    Elegí **Conservador**, **Agresivo** o **Posición fija**, y cuánto mueve el bot el precio en cada paso. Según el modo, completá la **brecha mínima**, los **competidores** a superar o la **posición objetivo**.
   </Step>
-  <Step title="Configurá las horas activas (opcional)">
-    Definí las ventanas de tiempo durante las cuales el bot debe correr. Fuera de esas horas, el bot se pausa automáticamente y tu anuncio queda en su último precio. Esto es útil si solo querés ser competitivo durante el horario comercial o las ventanas pico de trading.
+  <Step title="Poné tu precio límite">
+    Por defecto el panel te propone un precio fijo. Revisalo: es el borde que el bot nunca cruza. En Binance podés pasarlo a variable o linkearlo a otro anuncio, y sumar un segundo límite.
   </Step>
-  <Step title="Activá el bot">
-    Hacé clic en **Activar**. El bot empieza a repreciar de inmediato. Vas a ver la primera actualización de precio dentro de los 5 segundos si las condiciones del mercado requieren un cambio.
+  <Step title="Creá y activá">
+    Revisá el **resumen** y tocá **Crear y activar**, o **Crear bot** para activarlo después. Desde la ficha del bot podés cambiar toda la configuración cuando quieras.
   </Step>
 </Steps>
 
-## Correr Múltiples Bots
-
-No tenés que elegir una sola estrategia para toda tu operación. Cada plan de Silver5 AI incluye múltiples slots de bots — desde 3 bots en el plan de entrada hasta ilimitados en Enterprise — para que puedas correr configuraciones separadas en paralelo.
-
-Las configuraciones comunes incluyen:
-- **Un bot por par de trading** (por ej., USDT/ARS en un bot, USDT/BRL en otro)
-- **Un bot por cuenta de Binance** si operás múltiples cuentas
-- **Modos mixtos** — un bot Conservador corriendo 24/7 y un bot Agresivo que activás manualmente durante las horas pico
-
-## Monitorear tu Bot
-
-El panel del Bot de Posicionamiento te da visibilidad total de lo que el bot está haciendo en tiempo real:
-
-- **Feed de precios en vivo** — mirá cada actualización de precio a medida que sucede, incluyendo la marca de tiempo y el precio del competidor que la disparó
-- **Ranking de mercado actual** — la posición de tu anuncio en las publicaciones de Binance P2P en este momento
-- **Historial de rendimiento** — un registro de todos los cambios de precio, tu ranking promedio a lo largo del tiempo y el volumen de órdenes correlacionado con los eventos de posicionamiento
-
 <Tip>
-  Empezá con el **modo Conservador** para aprender cómo se mueve tu mercado específico y qué niveles de precio impulsan el flujo de órdenes. Una vez que entiendas el patrón, cambiá a **Agresivo** durante tus horas pico de trading para capturar el máximo volumen.
+  Con **Crear con IA** elegís un anuncio y la IA mira el mercado y configura el bot en modo conservador por vos. Después lo podés ajustar.
 </Tip>
+
+### Horario (Binance)
+
+En la pestaña **Horario** de la ficha del bot elegís los **días**, la **hora de inicio y fin** y tu **zona horaria**: el bot y su anuncio se prenden y se apagan solos. También podés hacer que el bot se prenda solo cuando el anuncio pasa a **online**.
+
+### Ver qué hizo el bot
+
+En la ficha del bot, **Ver ejecuciones** muestra cómo evolucionaron tu **posición** y tu **precio**, el **mercado objetivo** y el historial de cada ciclo: precio anterior, precio nuevo, posición y competidores. Con el filtro **Reposicionamientos** ves sólo las veces que movió el precio.
+
+## Preguntas frecuentes
+
+<AccordionGroup>
+  <Accordion title="El bot está activo y no mueve el precio">
+    Revisá que el anuncio esté **online** y que sea de **precio fijo**. Mirá la última ejecución: si no hay competidores dentro de tu precio límite, o si con tu **monto de la orden** el libro queda vacío, el bot mantiene el precio.
+  </Accordion>
+  <Accordion title="¿Puedo tener varios bots?">
+    Sí, uno por anuncio: por ejemplo, uno para tu anuncio de compra y otro para el de venta, o uno por cuenta. Cuántos podés tener depende de tu plan.
+  </Accordion>
+  <Accordion title="Compro y vendo el mismo par: ¿cómo evito que los bots se crucen?">
+    Usá **Crear estrategia**: configurás un solo número, cuánto querés ganar como mínimo, y los dos bots, el de compra y el de venta, nunca cruzan ese margen. Por ahora, sólo en Binance.
+  </Accordion>
+  <Accordion title="Si borro el bot, ¿se borra mi anuncio?">
+    No. Se borra sólo la configuración del bot: el anuncio sigue publicado en el exchange.
+  </Accordion>
+</AccordionGroup>
