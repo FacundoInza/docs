@@ -1,73 +1,113 @@
 ---
-title: "Mensajes Automáticos para Cada Evento de Orden de Binance P2P"
-sidebarTitle: "Mensajes Automáticos"
-description: "Configurá Silver5 AI para enviar el mensaje correcto automáticamente en cada evento de orden P2P — nueva orden, pago recibido y orden completada."
+title: "Mensajes automáticos: lo que le llega solo a tu contraparte"
+sidebarTitle: "Mensajes automáticos"
+description: "Elegí qué mensaje le llega solo a tu contraparte en cada momento de la orden de Binance o Bybit, y armá respuestas rápidas para mandar con un clic desde el chat."
 ---
 
-Los Mensajes Automáticos te permiten configurar mensajes con plantillas que Silver5 AI envía a los clientes al instante cuando ocurren eventos clave durante una orden P2P. Sin tipeo manual, sin demoras, sin mensajes perdidos. En cuanto Binance dispara un evento — una nueva orden, una confirmación de pago, una operación completada — Silver5 AI lo detecta y envía el mensaje correcto a tu contraparte en el chat de Binance P2P sin que muevas un dedo.
+Con los **mensajes automáticos**, el saludo, las instrucciones de pago y el «gracias» le llegan solos a tu contraparte en el chat de la orden, sin que los escribas. Las **respuestas rápidas** son mensajes listos que elegís vos en el chat con un clic. Las dos cosas se configuran cuenta por cuenta, en la pantalla **Mensajes**.
 
-## Por Qué Importa
+{/* TODO: video «cómo funciona» (ya configurado y andando). Va acá, antes de «Cómo funciona». */}
 
-Mantener informadas a tus contrapartes P2P en cada paso de una orden es una de las formas más efectivas de reducir cancelaciones. Cuando compradores y vendedores no saben qué está pasando, se ponen ansiosos y cancelan. Los clientes de Silver5 AI que activan los Mensajes Automáticos reportan una **reducción del 40% en cancelaciones**, simplemente porque los clientes reciben confirmación inmediata en cada etapa en lugar de esperar en silencio. Una comunicación consistente y profesional también genera confianza y fomenta que vuelvan a operar.
+## Cómo funciona
 
-## Eventos Soportados
+Silver5 sigue cada orden de tus cuentas de Binance y Bybit. Cuando la orden llega a un **momento**, le manda a tu contraparte el mensaje de ese momento, si lo tenés prendido.
 
-Silver5 AI vigila tres eventos críticos en el ciclo de vida de las órdenes de Binance P2P y puede enviar un mensaje automáticamente para cada uno.
-
-| Evento | Disparador | Uso Típico |
+| Momento | Mensaje | Cuándo sale |
 |---|---|---|
-| **TRADING** (Nueva Orden) | Se crea una nueva orden de compra o venta | Dar la bienvenida a la contraparte, fijar expectativas, compartir cualquier instrucción que necesiten de inmediato |
-| **PAID** | El cliente marca la orden como pagada (órdenes de venta) o vos confirmás el pago (órdenes de compra) | Confirmar que recibiste la notificación de pago, decirle qué sigue |
-| **COMPLETED** | La orden se libera y se marca como completa | Agradecer a la contraparte, confirmar que la operación está hecha, incluir cualquier instrucción de seguimiento |
+| **Cuando se abre la orden** | Orden nueva en la que vendés | Entra una orden de venta |
+| | Orden nueva en la que comprás | Entra una orden de compra |
+| **Cuando se paga** | La contraparte marcó que te pagó | En una venta, la contraparte marca la orden como pagada |
+| | Marcaste que le pagaste a la contraparte | En una compra, vos marcás la orden como pagada |
+| **Cuando termina** | La orden se completó | Se libera la cripto (compra o venta) |
+| | La orden se canceló | La orden se cancela |
+| **Verificación de identidad** (sólo Binance) | La contraparte terminó la verificación | Binance confirma que tu contraparte completó la verificación de identidad (hay uno para ventas y otro para compras) |
 
-## Mensajes Separados para Compras y Ventas
+### Cuándo sale un mensaje
 
-Cada evento soporta plantillas de mensaje independientes para **órdenes de COMPRA** y **órdenes de VENTA**. Esto importa porque las instrucciones que necesitás dar difieren significativamente según la dirección de la operación.
+Un mensaje sale solo cuando se cumplen las tres cosas:
 
-Para una **orden de VENTA**, cuando se crea una nueva orden quizás quieras compartir los detalles de tu método de pago y pedirle al comprador que transfiera los fondos. Para una **orden de COMPRA** en el mismo evento, quizás quieras confirmar que estás revisando la orden y vas a liberar la cripto una vez recibido el pago. Las plantillas separadas te permiten entregar exactamente el mensaje correcto para cada escenario sin ninguna lógica condicional de tu lado.
+1. Los **mensajes automáticos de la cuenta están prendidos** (el interruptor de arriba de todo).
+2. Ese mensaje tiene **«Mandarlo solo»** prendido.
+3. El mensaje **tiene texto**.
 
-## Configurar Mensajes Automáticos
+Si apagás el interruptor general, no sale ninguno, aunque cada mensaje esté prendido. Así podés cortarlos todos de una vez sin perder lo que escribiste.
+
+### Los textos
+
+Cada mensaje trae un **texto original** que podés usar tal cual o cambiar. El que escribís queda marcado como **«Tu texto»** y siempre podés **volver al original**.
+
+El texto puede llevar **datos de la orden**, que se completan solos en cada orden:
+
+| Dato | Se escribe | Ejemplo |
+|---|---|---|
+| N.º de orden | `{{orderNumber}}` | El número de la orden |
+| Contraparte | `{{counterparty}}` | El apodo de tu contraparte |
+| Monto cripto | `{{cryptoAmount}}` | 250 |
+| Cripto | `{{asset}}` | USDT |
+| Monto fiat | `{{fiatAmount}}` | 61.250,00 |
+| Moneda fiat | `{{fiat}}` | Bs |
+| Precio | `{{price}}` | 245,00 |
+
+No hace falta escribirlos a mano: en el editor tocás el dato y se agrega donde está el cursor. Abajo ves **cómo le llega a la contraparte**, con datos de ejemplo.
+
+<Note>
+  Un mensaje puede tener hasta **2000 caracteres en Binance** y **1000 en Bybit**. En **Bybit** los mensajes arrancan **apagados**: prendé los que quieras que salgan solos.
+</Note>
+
+### Respuestas rápidas
+
+Las respuestas rápidas **nunca se mandan solas**: las elegís vos cuando las necesitás. En el chat de una orden aparecen de dos formas:
+
+- Como **botones arriba del campo de texto**: un toque y el mensaje queda escrito, listo para mandar.
+- Escribiendo **«/»** en el campo: se abre la lista, la filtrás escribiendo y elegís con el teclado.
+
+También pueden llevar datos de la orden, que se completan con los de la orden que tenés abierta. Antes de mandar podés corregir lo que quieras.
+
+### Sugeridos en el chat
+
+Si el mensaje del momento está **apagado**, el chat te lo ofrece igual como **«Sugerido»** arriba del campo, para mandarlo con un toque. Al lado aparece **«Automatizar»**: te lleva a ese mensaje, listo para editarlo a tu gusto y prenderlo.
+
+### Quién puede cambiarlos
+
+- Los **mensajes automáticos** los cambia sólo el **dueño de la cuenta**. Un operador los ve, pero no los puede tocar.
+- Las **respuestas rápidas** las puede armar también un **operador**.
+
+## Cómo se configura
+
+<Frame caption="Cómo se configura — 40 segundos">
+  <iframe width="100%" height="400" src="https://www.youtube-nocookie.com/embed/NZfmmvdjCB0" title="Cómo configurar los mensajes automáticos" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen />
+</Frame>
 
 <Steps>
-  <Step title="Abrí el módulo Mensajes Automáticos">
-    En tu panel de Silver5 AI, andá a **Módulos → Mensajes Automáticos**. Vas a ver los tres tipos de evento disponibles listados.
-  </Step>
-  <Step title="Seleccioná un tipo de evento">
-    Hacé clic en el evento que querés configurar — por ejemplo, **TRADING** para configurar tu mensaje de nueva orden.
-  </Step>
-  <Step title="Elegí Compra o Venta (o configurá ambas)">
-    Seleccioná si estás configurando el mensaje para órdenes de **COMPRA**, de **VENTA**, o ambas. Podés configurar cada dirección de forma independiente y volver a agregar o editar la otra en cualquier momento.
-  </Step>
-  <Step title="Escribí tu plantilla de mensaje">
-    Ingresá el texto del mensaje. Usá variables dinámicas para personalizar el mensaje automáticamente para cada orden:
+  <Step title="Entrá a Mensajes y elegí la cuenta">
+    En el menú, entrá a **Mensajes automáticos**. Arriba elegí la **cuenta** que querés configurar: cada cuenta tiene sus propios mensajes.
 
-    - `{{orderAmount}}` — el monto de la orden
-    - `{{asset}}` — el activo cripto (por ej., USDT)
-    - `{{paymentMethod}}` — el método de pago seleccionado por la contraparte
-    - `{{fiatCurrency}}` — la moneda fiat de la orden (por ej., ARS, BRL)
-
-    **Ejemplo de mensaje VENTA / TRADING:**
-    ```
-    Hi! Thank you for your order of {{orderAmount}} {{asset}}.
-    Please send the payment via {{paymentMethod}} and mark the order as paid once done.
-    We will release your crypto as soon as we confirm receipt.
-    ```
+    En Binance, los mensajes salen por el agente de la cuenta. Si ves **«Esta cuenta todavía no tiene agente»**, crealo desde ahí mismo.
   </Step>
-  <Step title="Guardá la plantilla">
-    Hacé clic en **Guardar**. El mensaje queda activo de inmediato — Silver5 AI lo enviará automáticamente para todas las órdenes futuras que coincidan con el tipo de evento y la dirección de orden que configuraste.
+  <Step title="Prendé los mensajes automáticos">
+    En la pestaña **Automáticos**, prendé el interruptor **Mensajes automáticos**. Abajo ves los mensajes agrupados por momento y, en cada uno, si **se manda** o **no se manda**. Prendé o apagá cada uno según lo que quieras que salga solo.
+  </Step>
+  <Step title="Escribí tu texto">
+    Tocá el **lápiz** del mensaje. Escribí tu texto, sumá los **datos de la orden** que necesites y fijate en la vista previa cómo le llega a tu contraparte. Dejá prendido **«Mandarlo solo»** y tocá **Guardar**.
+  </Step>
+  <Step title="Copialo a tus otras cuentas (opcional)">
+    Si tenés varias cuentas del mismo exchange, tocá **Copiar a otra cuenta** y elegí a cuáles y qué copiar. Las cuentas que elijas quedan diciendo lo mismo: sus textos actuales se reemplazan.
+  </Step>
+  <Step title="Armá tus respuestas rápidas">
+    En la pestaña **Respuestas rápidas**, tocá **Nueva respuesta**. Ponele un **título** (es lo que ves en el botón del chat) y el **mensaje**. Tocá una variable para agregar un dato de la orden y guardá. Ya aparece en el chat de esa cuenta.
   </Step>
 </Steps>
 
-## Buenas Prácticas para el Contenido del Mensaje
+## Preguntas frecuentes
 
-Un mensaje automático bien escrito reduce la fricción y mantiene la orden avanzando. Tené en cuenta estas pautas al escribir tus plantillas:
-
-- **Confirmá los detalles de la orden** — incluí `{{orderAmount}}` y `{{asset}}` para que la contraparte pueda verificar de inmediato que se disparó la orden correcta.
-- **Decile al cliente exactamente qué hacer a continuación** — no lo hagas adivinar. Decí "por favor enviá el pago y marcá como pagado" o "por favor esperá mientras verificamos tu pago".
-- **Incluí los detalles del método de pago para órdenes de VENTA** — si necesitás que el comprador transfiera a una cuenta específica, incluí los detalles en el mensaje TRADING para que tengan todo lo que necesitan desde el inicio.
-- **Mantenelo conciso y profesional** — una a tres oraciones suele ser suficiente. Los mensajes largos se leen por encima o se ignoran.
-- **Evitá las mayúsculas sostenidas o la puntuación excesiva** — se ve poco profesional y puede activar los filtros de spam.
-
-<Note>
-  Los mensajes automáticos se envían directamente en el **chat de Binance P2P** y **no** requieren que el módulo Agente IA esté activo. Podés usar los Mensajes Automáticos como módulo independiente incluso si no habilitaste el Agente IA.
-</Note>
+<AccordionGroup>
+  <Accordion title="Prendí un mensaje y no salió">
+    Revisá las tres cosas: que el interruptor **Mensajes automáticos** de la cuenta esté prendido, que el mensaje tenga **«Mandarlo solo»** prendido y que tenga **texto**. Si la cuenta es de Binance, también tiene que tener su agente creado.
+  </Accordion>
+  <Accordion title="¿Puedo tener textos distintos en cada cuenta?">
+    Sí: cada cuenta tiene los suyos. Si querés que varias digan lo mismo, usá **Copiar a otra cuenta**.
+  </Accordion>
+  <Accordion title="¿Y los mensajes de la Mesa OTC?">
+    Los mensajes que manda el bot por WhatsApp se configuran en la misma pantalla, eligiendo tu número de la [Mesa OTC](/es/modules/otc-desk).
+  </Accordion>
+</AccordionGroup>
