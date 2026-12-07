@@ -169,6 +169,7 @@
                 "pages": [
                   "es/modules/order-management",
                   "es/modules/centralized-chats",
+                  "es/modules/copy-payment-data",
                   "es/modules/banking-integration"
                 ]
               },
