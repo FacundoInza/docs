@@ -1,0 +1,69 @@
+---
+title: "Copiar datos de pago: todos los datos de la orden en un clic"
+sidebarTitle: "Copiar datos de pago"
+description: "Desde el chat de Silver5, copiá en un clic los datos de pago de la orden (banco, teléfono, cédula, monto) en el orden que pide tu banco, con una plantilla por método de pago."
+---
+
+Cuando pagás una orden a mano, **Copiar datos de pago** te ahorra el ida y vuelta entre Silver5 y tu banco: en un clic copia todos los datos del método de pago de la orden, en el orden y el formato que elegiste, y los pegás de una vez en tu banco.
+
+Funciona con las órdenes de **Binance** y de **Bybit**.
+
+{/* TODO: video «cómo funciona» (el chat de Silver5 y BanescOnline). Va acá, antes de «Cómo funciona». */}
+
+## Cómo funciona
+
+En el chat, abrí la orden: el botón **Copiar datos de pago** está arriba del panel de la orden, debajo del estado.
+
+- **La primera vez** que copiás un método de pago, se abre el editor para que armes la plantilla.
+- **Desde la segunda orden** de ese método, es un clic: el botón cambia a **Copiado** y ya podés pegar en tu banco.
+
+Hay **una plantilla por método de pago** (Pago Móvil, Banesco, Mercantil…): cada método se copia como lo pide su banco.
+
+<Tip>
+  Algunos bancos, como **BanescOnline**, reparten los datos pegados entre sus campos. Ordená la plantilla como el formulario de tu banco y pegá una sola vez.
+</Tip>
+
+### Qué podés copiar
+
+- **Los datos del método de pago** de la orden: banco, teléfono, cédula, número de cuenta, titular, según el método.
+- **El monto total**, siempre con el formato `13.446,35`. La moneda (`VES`) es opcional: hay bancos que rechazan el campo si tiene texto.
+- **El número de orden**, por ejemplo para el concepto del pago.
+
+<Note>
+  Si el exchange muestra un dato enmascarado (por ejemplo, `01****21`), lo ves en el editor pero **no se copia**: no hay forma de copiarlo completo.
+</Note>
+
+## Cómo se configura
+
+{/* TODO: video «cómo se configura». */}
+
+<Steps>
+  <Step title="Abrí una orden en el chat">
+    Elegí una orden con el método de pago que querés configurar y tocá **Copiar datos de pago**.
+  </Step>
+  <Step title="Elegí qué copiar y en qué orden">
+    Tildá los campos que querés copiar y ordenalos con las flechas. Sumá el **monto total** o el **número de orden** si los necesitás.
+  </Step>
+  <Step title="Elegí el formato">
+    El **separador** entre datos (salto de línea, espacio, coma u otro), si cada dato va con su **etiqueta** (`Cuenta: 0134…`) y si el monto lleva la **moneda**. La **vista previa** te muestra exactamente lo que queda en el portapapeles.
+  </Step>
+  <Step title="Guardá">
+    **Guardar y copiar** guarda la plantilla y copia los datos de esta orden. Las próximas órdenes de ese método se copian en un clic.
+  </Step>
+</Steps>
+
+Para cambiar una plantilla, tocá el engranaje **Configurar copiado** al lado del botón.
+
+## Preguntas frecuentes
+
+<AccordionGroup>
+  <Accordion title="Cambié de computadora y no está mi plantilla">
+    La plantilla se guarda **en el navegador** donde la armaste, no en tu cuenta. En otra computadora, otro navegador o una ventana privada, la primera vez se abre el editor para que la armes de nuevo.
+  </Accordion>
+  <Accordion title="¿Cada operador tiene que armar su plantilla?">
+    Sí: como se guarda en el navegador, cada operador la arma en el suyo, una vez por método de pago.
+  </Accordion>
+  <Accordion title="Un dato no se copia">
+    Si el exchange lo muestra enmascarado (con `*`), no se puede copiar completo. Si el vendedor no cargó ese dato en su método de pago, se saltea.
+  </Accordion>
+</AccordionGroup>
